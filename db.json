@@ -1,3 +1,28 @@
 {
-  "articles": []
+  "articles": [
+    {
+      "titre": "Bague en Or",
+      "prix": 30000,
+      "description": "Bague en or 18 carats avec un design élégant.",
+      "statut": "disponible",
+      "date": "2026-11-28",
+      "id": "EfDlSoZcHfQ"
+    },
+    {
+      "titre": "collier en Or",
+      "prix": 45000,
+      "description": "Collier en or avec une finition brillante",
+      "statut": "disponible",
+      "date": "2026-11-28",
+      "id": "qbeRkSbpfmc"
+    },
+    {
+      "titre": "Boucles d'oreilles en Argent",
+      "prix": 600,
+      "description": "Paire de boucles d'oreilles en argent avec un style moderne.",
+      "statut": "disponible",
+      "date": "2026-11-28",
+      "id": "GeCbJckdsXs"
+    }
+  ]
 }

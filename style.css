@@ -65,6 +65,7 @@
     --font-weight-extrabold: 800;
     --font-weight-black: 900;
     --tracking-wide: 0.025em;
+    --tracking-wider: 0.05em;
     --tracking-widest: 0.1em;
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
@@ -284,6 +285,9 @@
   .mt-16 {
     margin-top: calc(var(--spacing) * 16);
   }
+  .mt-\[20vh\] {
+    margin-top: 20vh;
+  }
   .mb-1 {
     margin-bottom: var(--spacing);
   }
@@ -295,6 +299,9 @@
   }
   .mb-4 {
     margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
   }
   .mb-6 {
     margin-bottom: calc(var(--spacing) * 6);
@@ -471,6 +478,9 @@
   .overflow-x-auto {
     overflow-x: auto;
   }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
   .rounded {
     border-radius: 0.25rem;
   }
@@ -498,6 +508,10 @@
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
   .border-\[\#E8DFD0\] {
     border-color: #E8DFD0;
   }
@@ -507,6 +521,12 @@
   .border-gray-300 {
     border-color: var(--color-gray-300);
   }
+  .border-gray-600 {
+    border-color: var(--color-gray-600);
+  }
+  .border-gray-800 {
+    border-color: var(--color-gray-800);
+  }
   .bg-\[\#071D36\] {
     background-color: #071D36;
   }
@@ -515,6 +535,9 @@
   }
   .bg-\[\#172A46\] {
     background-color: #172A46;
+  }
+  .bg-\[\#263B59\] {
+    background-color: #263B59;
   }
   .bg-\[\#D99A16\] {
     background-color: #D99A16;
@@ -639,6 +662,9 @@
   .py-8 {
     padding-block: calc(var(--spacing) * 8);
   }
+  .pt-6 {
+    padding-top: calc(var(--spacing) * 6);
+  }
   .text-center {
     text-align: center;
   }
@@ -701,6 +727,10 @@
   .tracking-wide {
     --tw-tracking: var(--tracking-wide);
     letter-spacing: var(--tracking-wide);
+  }
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
   }
   .tracking-widest {
     --tw-tracking: var(--tracking-widest);
@@ -771,6 +801,9 @@
   }
   .text-gray-800 {
     color: var(--color-gray-800);
+  }
+  .text-green-600 {
+    color: var(--color-green-600);
   }
   .text-green-700 {
     color: var(--color-green-700);
@@ -851,6 +884,9 @@
     outline-style: none;
   }
   @media (hover: hover) {
+    .hover\:border-\[\#D99A16\]:hover {
+      border-color: #D99A16;
+    }
     .hover\:bg-\[\#2c5696\]:hover {
       background-color: #2c5696;
     }

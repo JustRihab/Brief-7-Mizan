@@ -18,6 +18,16 @@ const modalStatut = document.getElementById("modal-statut");
 const modalDate = document.getElementById("modal-date");
 const modalDescription = document.getElementById("modal-description");
 const fermerModal = document.getElementById("fermer-modal");
+const formArticle = document.getElementById("form-article");
+const titreArticle = document.getElementById("titre-article");
+const prixArticle = document.getElementById("prix-article");
+const descriptionArticle = document.getElementById("description-article");
+const boutonsOuvrirFormulaire = document.querySelectorAll('[data-action="ouvrir-formulaire"]');
+const formulaireSection = document.getElementById("formulaire-article");
+const annulerFormulaire = document.getElementById("annuler-formulaire");
+const erreurFormulaire = document.getElementById("erreur-formulaire");
+const enregistrerBtn = document.getElementById("enregistrer-article");
+const succesFormulaire = document.getElementById("succes-formulaire");
 
 function appliquerFiltres() {
     const recherche = rechercheArticle.value.toLowerCase();
@@ -117,4 +127,66 @@ triArticles.addEventListener("change", () => {
 
 fermerModal.addEventListener("click", () => {
     modalDetails.classList.add("hidden");
+});
+
+boutonsOuvrirFormulaire.forEach((bouton) => {
+    bouton.addEventListener("click", () => {
+        formulaireSection.classList.remove("hidden");
+    });
+});
+
+annulerFormulaire.addEventListener("click", () => {
+    formulaireSection.classList.add("hidden");
+});
+
+formArticle.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const titre = titreArticle.value.trim();
+    const prix = Number(prixArticle.value);
+    const description = descriptionArticle.value.trim();
+    erreurFormulaire.classList.add("hidden");
+    succesFormulaire.classList.add("hidden");
+    if (titre.length < 3 || titre.length > 80) {
+        erreurFormulaire.textContent = "Le titre doit contenir entre 3 et 80 caractères.";
+        erreurFormulaire.classList.remove("hidden");
+        return;
+    }
+    if (description.length < 10) {
+        erreurFormulaire.textContent = "La description doit contenir au moins 10 caractères.";
+        erreurFormulaire.classList.remove("hidden");
+        return;
+    }
+    if (prix <= 0) {
+        erreurFormulaire.textContent = "Le prix doit être un nombre supérieur à 0.";
+        erreurFormulaire.classList.remove("hidden");
+        return;
+    }
+    const nouvelArticle = {
+        titre: titre,
+        prix: prix,
+        description: description,
+        statut: "disponible",
+        date: new Date().toISOString().split("T")[0]
+    };
+    try {
+        enregistrerBtn.disabled = true;
+        enregistrerBtn.textContent = "Enregistrement...";
+        const articleAjoute = await request("/articles", {
+            method: "POST",
+            body: JSON.stringify(nouvelArticle)
+        });
+        succesFormulaire.textContent = "Article ajouté avec succès !";
+        succesFormulaire.classList.remove("hidden");
+        articles.unshift(articleAjoute);
+        appliquerFiltres();
+        formArticle.reset();
+    }
+    catch (error) {
+        erreurFormulaire.textContent = error.message;
+        erreurFormulaire.classList.remove("hidden");
+    }
+    finally {
+        enregistrerBtn.disabled = false;
+        enregistrerBtn.textContent = "Enregistrer";
+    }
 });

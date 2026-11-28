@@ -17,15 +17,22 @@
             <nav class="flex flex-col gap-3">
                 <a href="#articles" class="p-3 rounded-xl bg-[#D99A16] text-[#172A46] font-semibold">Nos articles</a>
                 <button type="button" data-action="ouvrir-formulaire" class="p-3 rounded-xl text-left hover:bg-[#344967]">Ajouter un article</button>
-                <a href="#reservations" class="p-3 rounded-xl hover:bg-[#344967]">Réservations</a>
             </nav>
-            <div class="mt-8">
-                <p class="text-gray-400 text-sm mb-3">Préférences</p>
-                <select id="devise" class="w-full p-2 rounded-lg text-gray-800">
-                    <option value="MAD">MAD</option>
-                    <option value="EUR">EUR</option>
-                </select>
-                <button type="button" id="changer-theme" class="mt-3 p-2 rounded-lg hover:bg-[#344967]">Changer le thème</button>
+            <div class="mt-8 border-t border-gray-600 pt-6">
+                <p class="text-gray-400 text-xs font-semibold uppercase tracking-wider mb-4">Préférences</p>
+                <div class="mb-5">
+                    <label for="devise" class="block text-sm text-gray-300 mb-2">Devise</label>
+                    <select id="devise" class="w-full bg-[#263B59] text-white border border-gray-600 rounded-lg p-3 outline-none focus:ring-2 focus:ring-[#D99A16]">
+                        <option value="MAD">MAD - Dirham</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="USD">USD - Dollar</option>
+                    </select>
+                </div>
+                <button type="button" id="changer-theme"
+                    class="w-full flex items-center justify-center gap-2 bg-[#263B59] text-white border border-gray-600 p-3 rounded-lg hover:bg-[#344967] hover:border-[#D99A16] transition">
+                    <span>☀</span>
+                    <span>Changer le thème</span>
+                </button>
             </div>
         </aside>
         <main class="flex-1 min-w-0 p-6 md:ml-0">
@@ -86,39 +93,31 @@
                  <p id="message-vide" class="text-gray-500 text-center py-8 hidden"></p>
                  <div id="liste-articles" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             </section>
-            <section id="reservations" class="bg-white p-6 rounded-xl shadow-sm mb-8">
-                <div class="mb-6">
-                    <h2 class="text-xl font-bold text-[#172A46]">Réservations</h2>
-                    <p class="text-gray-500 text-sm mt-1">Consultez les réservations des clients</p>
+            <div id="formulaire-article" class="hidden fixed inset-0 bg-black/50 z-50 p-4 overflow-y-auto">
+                <div class="bg-white rounded-2xl p-6 w-full max-w-lg mx-auto mt-10 shadow-xl">
+                    <h2 class="text-xl font-bold text-[#172A46] mb-4">Ajouter un article</h2>
+                    <form id="form-article" class="flex flex-col gap-4">
+                        <div>
+                            <label for="titre-article">Titre de l'article</label>
+                            <input type="text" id="titre-article" class="w-full border rounded-lg p-2" required>
+                        </div>
+                        <div>
+                            <label for="prix-article">Prix</label>
+                            <input type="number" id="prix-article" class="w-full border rounded-lg p-2" required>
+                        </div>
+                        <div>
+                            <label for="description-article">Description</label>
+                            <textarea id="description-article" class="w-full border rounded-lg p-2"></textarea>
+                        </div>
+                        <p id="erreur-formulaire" class="text-red-700 hidden"></p>
+                        <p id="succes-formulaire" class="text-green-700 hidden"></p> 
+                        <div class="flex gap-3">
+                            <button id="enregistrer-article" type="submit" class="bg-[#D99A16] px-4 py-2 rounded-lg">Enregistrer</button>
+                            <button type="button" id="annuler-formulaire" class="bg-gray-200 px-4 py-2 rounded-lg">Annuler</button>
+                        </div>
+                    </form>
                 </div>
-                <p id="chargement-reservations" class="text-blue-600 text-sm hidden">Chargement des réservations...</p>
-                <p id="erreur-reservations" class="text-red-600 text-sm hidden" role="alert"></p>
-                <button type="button" id="reessayer-reservations" class="hidden text-blue-600 underline">Réessayer</button>
-                <p id="message-reservations-vide" class="text-gray-500 text-center py-8 hidden">Aucune réservation trouvée.</p>
-                <div id="liste-reservations" class="overflow-x-auto"></div>
-            </section>
-            <section id="formulaire-article" class="hidden bg-white p-6 rounded-xl shadow mb-6">
-                <h2 class="text-xl font-bold mb-4">Ajouter un article</h2>
-                <form id="form-article" class="flex flex-col gap-4">
-                    <div>
-                        <label for="titre-article">Titre de l'article</label>
-                        <input type="text" id="titre-article" class="w-full border rounded-lg p-2" required>
-                    </div>
-                    <div>
-                        <label for="prix-article">Prix</label>
-                        <input type="number" id="prix-article" class="w-full border rounded-lg p-2" required>
-                    </div>
-                    <div>
-                        <label for="description-article">Description</label>
-                        <textarea id="description-article" class="w-full border rounded-lg p-2"></textarea>
-                    </div>
-                    <p id="erreur-formulaire" class="text-red-600 hidden"></p>
-                    <div class="flex gap-3">
-                        <button type="submit" class="bg-[#D99A16] px-4 py-2 rounded-lg">Enregistrer</button>
-                        <button type="button" id="annuler-formulaire" class="bg-gray-200 px-4 py-2 rounded-lg">Annuler</button>
-                    </div>
-                </form>
-                </section>
+            </div>
                 <section id="confirmation-suppression" class="hidden bg-white p-6 rounded-xl shadow mb-6">
                     <h2 class="text-xl font-bold mb-3">Confirmer la suppression</h2>
                     <p class="mb-4">Voulez-vous vraiment supprimer cet article ?</p>
@@ -127,8 +126,8 @@
                 </section>
         </main>
     </div>
-    <div id="modal-details" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl p-6 w-full max-w-md">
+    <div id="modal-details" class="hidden fixed inset-0 bg-black/50 z-50 p-4">
+        <div class="bg-white rounded-2xl p-6 w-full max-w-md mx-auto mt-[20vh]">
             <h2 id="modal-titre" class="text-2xl font-bold text-[#172A46] mb-4"></h2>
             <p id="modal-prix"></p>
             <p id="modal-statut"></p>

@@ -28,6 +28,15 @@ const annulerFormulaire = document.getElementById("annuler-formulaire");
 const erreurFormulaire = document.getElementById("erreur-formulaire");
 const enregistrerBtn = document.getElementById("enregistrer-article");
 const succesFormulaire = document.getElementById("succes-formulaire");
+const confirmationSuppression = document.getElementById("confirmation-suppression");
+const confirmerSuppression = document.getElementById("confirmer-suppression");
+const annulerSuppression = document.getElementById("annuler-suppression");
+let articleASupprimer = null;
+
+function ouvrirConfirmationSuppression(id) {
+    articleASupprimer = id;
+    confirmationSuppression.classList.remove("hidden");
+}
 
 function appliquerFiltres() {
     const recherche = rechercheArticle.value.toLowerCase();
@@ -58,7 +67,7 @@ function appliquerFiltres() {
             return new Date(a.date) - new Date(b.date);
         });
     }
-    articlesCards(articleRechercheAndSelect, chargerArticle);
+    articlesCards(articleRechercheAndSelect, chargerArticle, ouvrirConfirmationSuppression);
 }
 
 async function chargerArticles() {
@@ -188,5 +197,31 @@ formArticle.addEventListener("submit", async (event) => {
     finally {
         enregistrerBtn.disabled = false;
         enregistrerBtn.textContent = "Enregistrer";
+    }
+});
+
+annulerSuppression.addEventListener("click", () => {
+    confirmationSuppression.classList.add("hidden");
+    articleASupprimer = null;
+});
+
+confirmerSuppression.addEventListener("click", async () => {
+    if (articleASupprimer === null) {
+        return;
+    }
+    try {
+        await request(`/articles/${articleASupprimer}`, {
+            method: "DELETE"
+        });
+        articles = articles.filter((article) => {
+            return article.id !== articleASupprimer;
+        });
+        confirmationSuppression.classList.add("hidden");
+        articleASupprimer = null;
+        appliquerFiltres();
+    }
+    catch (error) {
+        erreurArticles.textContent = error.message;
+        erreurArticles.classList.remove("hidden");
     }
 });

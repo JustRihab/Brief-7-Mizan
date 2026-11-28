@@ -9,20 +9,21 @@
       "id": "EfDlSoZcHfQ"
     },
     {
-      "titre": "collier en Or",
-      "prix": 45000,
-      "description": "Collier en or avec une finition brillante",
-      "statut": "disponible",
-      "date": "2026-11-28",
-      "id": "qbeRkSbpfmc"
-    },
-    {
       "titre": "Boucles d'oreilles en Argent",
       "prix": 600,
       "description": "Paire de boucles d'oreilles en argent avec un style moderne.",
       "statut": "disponible",
       "date": "2026-11-28",
       "id": "GeCbJckdsXs"
+    },
+    {
+      "titre": "Bracelet en Argent",
+      "prix": 800,
+      "description": "Bracelet en Argent élégante et brillante",
+      "statut": "disponible",
+      "date": "2026-11-28",
+      "id": "7SoCrNWXhBw"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

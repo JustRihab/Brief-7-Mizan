@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="style.css" />
     <title>Brief-7-Mizan</title>
   </head>
-  <body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col font-sans">
+  <body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen flex flex-col font-sans">
     <div class="flex flex-col md:flex-row min-h-screen">
         <div id="sidebar-overlay" class="hidden fixed inset-0 bg-black/40 z-40 md:hidden"></div>
         <aside id="sidebar" class="fixed md:sticky top-0 left-0 z-50 w-60 h-screen bg-[#172A46] text-white p-5 shadow-xl transform -translate-x-full md:translate-x-0 transition-transform duration-300">
@@ -41,76 +41,62 @@
                 <p id="message-offline" class="hidden bg-yellow-100 text-yellow-800 p-3 rounded-lg">Vous êtes hors ligne. Les données enregistrées sont affichées.</p>
                 <div class="flex items-center justify-between">
                     <div>
-                      <h1 class="text-2xl font-bold text-[#172A46]">Catalogue des articles</h1>
-                      <p class="text-gray-500 text-sm mt-1">Gérez les articles de votre bijouterie</p>
+                      <h1 class="text-2xl font-bold text-[#172A46] dark:text-white">Catalogue des articles</h1>
+                      <p class="text-gray-500 dark:text-gray-300 text-sm mt-1 ">Gérez les articles de votre bijouterie</p>
                     </div>
                     <button type="button" id="actualiser-articles" class="bg-[#172A46] text-white px-4 py-2 rounded-lg hover:bg-[#2c5696]">Actualiser</button>
                 </div>
             </header>
             <section class="mb-8">
-                <h2 class="text-2xl font-bold text-[#172A46]">Bienvenue dans votre espace de gestion</h2>
-                <p class="text-gray-500 mt-2">Gérez facilement les articles de votre bijouterie Al Andalous.</p>
+                <h2 class="text-2xl font-bold text-[#172A46] dark:text-white">Bienvenue dans votre espace de gestion</h2>
+                <p class="text-gray-500 dark:text-gray-300 mt-2">Gérez facilement les articles de votre bijouterie Al Andalous.</p>
             </section>
-            <section class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
-                <div class="bg-white p-5 rounded-xl shadow-sm">
-                    <p class="text-gray-500 text-sm">Total des articles</p>
-                    <h3 class="text-3xl font-bold text-[#172A46] mt-2">--</h3>
-                </div>
-                <div class="bg-white p-5 rounded-xl shadow-sm">
-                    <p class="text-gray-500 text-sm">Articles disponibles</p>
-                    <h3 class="text-3xl font-bold text-green-700 mt-2">--</h3>
-                </div>
-                <div class="bg-white p-5 rounded-xl shadow-sm">
-                    <p class="text-gray-500 text-sm">Articles réservés</p>
-                    <h3 class="text-3xl font-bold text-[#D99A16] mt-2">0</h3>
-                </div>
-            </section>
-            <section id="articles" class="bg-white p-6 rounded-xl shadow-sm mb-8">
+            <section id="articles" class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm mb-8">
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
                     <div>
-                        <h2 class="text-xl font-bold text-[#172A46]">Catalogue des articles</h2>
-                        <p class="text-gray-500 text-sm mt-1">Consultez et gérez vos articles</p>
+                        <h2 class="text-xl font-bold dark:text-white text-[#172A46]">Catalogue des articles</h2>
+                        <p class="text-gray-500 dark:text-gray-300 text-sm mt-1">Consultez et gérez vos articles</p>
                     </div>
                     <button id="ouvrir-formulaire" data-action="ouvrir-formulaire" class="bg-[#D99A16] text-[#172A46] font-semibold px-4 py-2 rounded-lg hover:bg-[#c58b12]">+ Ajouter un article</button>
                 </div>
                  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                    <input type="search" id="recherche-article" placeholder="Rechercher un article..." class="border border-gray-300 rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-[#D99A16]">
-                    <select id="filtre-statut" class="border border-gray-300 rounded-lg px-4 py-2 outline-none">
+                    <input type="search" id="recherche-article" placeholder="Rechercher un article..." class="border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-[#D99A16]">
+                    <select id="filtre-statut" class="border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-[#D99A16]">
                         <option value="">Fitrer par</option>
                         <option value="disponible">disponible</option>
                         <option value="réservé">réservé</option>
                     </select>
-                    <select id="tri-articles" class="border border-gray-300 rounded-lg px-4 py-2 outline-none">
+                    <select id="tri-articles" class="border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-[#D99A16]"">
                         <option value="">Trier par</option>
                         <option value="titre">Titre</option>
                         <option value="prix">Prix</option>
                         <option value="date">Date</option>
                     </select>
                  </div>
-                 <p id="chargement-articles" class="text-blue-700 mb-4 text-center text-sm hidden">Chargement des articles...</p>
+                 <p id="chargement-articles" class="text-blue-700 mb-4 text-center dark:text-blue-400 text-sm hidden">Chargement des articles...</p>
                  <div class="flex flex-col items-center justify-center text-center gap-3">
-                     <p id="erreur-articles" class="text-red-700 text-sm hidden" role="alert"></p>
+                     <p id="erreur-articles" class="text-red-700 text-sm hidden dark:text-red-400" role="alert"></p>
                      <button type="button" id="reessayer-articles" class="hidden bg-blue-700 border rounded-xl p-2 text-white hover:bg-blue-900">Réessayer</button>
                  </div>
-                 <p id="message-vide" class="text-gray-500 text-center py-8 hidden"></p>
-                 <p id="succes-articles" class="hidden text-green-700 text-center mb-4"></p>
+                 <p id="message-vide" class="text-gray-500 text-center dark:text-gray-300 py-8 hidden"></p>
+                 <p id="succes-articles" class="hidden text-green-700 dark:text-green-500 text-center mb-4"></p>
                  <div id="liste-articles" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             </section>
             <div id="formulaire-article" class="hidden fixed inset-0 bg-black/50 z-50 p-4 overflow-y-auto">
-                <div class="bg-white rounded-2xl p-6 w-full max-w-lg mx-auto mt-10 shadow-xl">
-                    <h2 class="text-xl font-bold text-[#172A46] mb-4">Ajouter un article</h2>
+                <div class="bg-white rounded-2xl p-6 w-full max-w-lg mx-auto mt-10 shadow-xl dark:bg-gray-800">
+                    <h2 class="text-xl font-bold text-[#172A46] dark:text-white mb-4">Ajouter un article</h2>
                     <form id="form-article" class="flex flex-col gap-4">
                         <div>
                             <label for="titre-article">Titre de l'article</label>
-                            <input type="text" id="titre-article" class="w-full border rounded-lg p-2" required>
+                            <input type="text" id="titre-article" class="w-full border rounded-lg p-2 dark:bg-gray-700 dark:text-white dark:border-gray-600" required>
                         </div>
                         <div>
                             <label for="prix-article">Prix</label>
-                            <input type="number" id="prix-article" class="w-full border rounded-lg p-2" required>
+                            <input type="number" id="prix-article" class="w-full border rounded-lg p-2 dark:bg-gray-700 dark:text-white dark:border-gray-600" required>
                         </div>
                         <div>
                             <label for="description-article">Description</label>
-                            <textarea id="description-article" class="w-full border rounded-lg p-2"></textarea>
+                            <textarea id="description-article" class="w-full border rounded-lg p-2 dark:bg-gray-700 dark:text-white dark:border-gray-600"></textarea>
                         </div>
                         <p id="erreur-formulaire" class="text-red-700 hidden"></p>
                         <p id="succes-formulaire" class="text-green-700 hidden"></p> 
@@ -123,8 +109,8 @@
             </div>
             <div id="confirmation-suppression" class="hidden fixed inset-0 bg-black/50 z-50 p-4">
                 <div class="bg-white rounded-2xl p-6 w-full max-w-md mx-auto mt-[20vh] shadow-xl">
-                    <h2 class="text-xl font-bold mb-3">Confirmer la suppression</h2>
-                    <p class="mb-4">Voulez-vous vraiment supprimer cet article ?</p>
+                    <h2 class="text-xl font-bold dark:text-white mb-3">Confirmer la suppression</h2>
+                    <p class="mb-4 dark:text-gray-300">Voulez-vous vraiment supprimer cet article ?</p>
                     <button type="button" id="confirmer-suppression" class="bg-red-700 text-white px-4 py-2 rounded-lg">Supprimer</button>
                     <button type="button" id="annuler-suppression" class="bg-gray-200 px-4 py-2 rounded-lg">Annuler</button>
                 </div>
@@ -132,8 +118,8 @@
         </main>
     </div>
     <div id="modal-details" class="hidden fixed inset-0 bg-black/50 z-50 p-4">
-        <div class="bg-white rounded-2xl p-6 w-full max-w-md mx-auto mt-[20vh]">
-            <h2 id="modal-titre" class="text-2xl font-bold text-[#172A46] mb-4"></h2>
+        <div class="bg-white rounded-2xl p-6 w-full max-w-md mx-auto dark:bg-gray-800 mt-[20vh]">
+            <h2 id="modal-titre" class="text-2xl dark:text-white font-bold text-[#172A46] mb-4"></h2>
             <p id="modal-prix"></p>
             <p id="modal-statut"></p>
             <p id="modal-date"></p>

@@ -1,5 +1,6 @@
 import { request } from "./api2.js";
 import { articlesCards } from "./render2.js";
+import { sauvegarderFavoris, recupererFavoris } from "./storage2.js";
 
 const menuBtn = document.getElementById("menu-btn");
 const sidebar = document.getElementById("sidebar");
@@ -10,7 +11,9 @@ const messageVide = document.getElementById("message-vide");
 const actualiserBtn = document.getElementById("actualiser-articles");
 const rechercheArticle = document.getElementById("recherche-article");
 const filtreStatut = document.getElementById("filtre-statut");
+filtreStatut.value = localStorage.getItem("filtreStatut") || "";
 const triArticles = document.getElementById("tri-articles");
+triArticles.value = localStorage.getItem("triArticles") || "";
 const modalDetails = document.getElementById("modal-details");
 const modalTitre = document.getElementById("modal-titre");
 const modalPrix = document.getElementById("modal-prix");
@@ -36,6 +39,34 @@ let articleASupprimer = null;
 let articleEnModification = null;
 const chargementArticles = document.getElementById("chargement-articles");
 const reessayerArticles = document.getElementById("reessayer-articles");
+let favoris = recupererFavoris();
+const devise = document.getElementById("devise");
+devise.value = localStorage.getItem("devise") || "MAD";
+const changerTheme = document.getElementById("changer-theme");
+let theme = localStorage.getItem("theme") || "clair";
+
+function appliquerTheme() {
+    if (theme === "sombre") {
+        document.documentElement.classList.add("dark");
+    }
+    else {
+        document.documentElement.classList.remove("dark");
+    }
+}
+appliquerTheme();
+
+function changerFavori(id) {
+    if (favoris.includes(id)) {
+        favoris = favoris.filter((favoriId) => {
+            return favoriId !== id;
+        });
+    }
+    else {
+        favoris.push(id);
+    }
+    sauvegarderFavoris(favoris);
+    appliquerFiltres();
+}
 
 function ouvrirConfirmationSuppression(id) {
     articleASupprimer = id;
@@ -71,7 +102,7 @@ function appliquerFiltres() {
             return new Date(a.date) - new Date(b.date);
         });
     }
-    articlesCards(articleRechercheAndSelect, chargerArticle, ouvrirConfirmationSuppression, modifierArticle, changerStatutArticle);
+    articlesCards(articleRechercheAndSelect, chargerArticle, ouvrirConfirmationSuppression, modifierArticle, changerStatutArticle, favoris, changerFavori);
 }
 
 async function chargerArticles() {
@@ -186,6 +217,8 @@ actualiserBtn.addEventListener("click", () => {
     rechercheArticle.value = "";
     filtreStatut.value = "";
     triArticles.value = "";
+    localStorage.setItem("filtreStatut", "");
+    localStorage.setItem("triArticles", "");
     chargerArticles();
 });
 
@@ -194,10 +227,12 @@ rechercheArticle.addEventListener("input", () => {
 });
 
 filtreStatut.addEventListener("change", () => {
+    localStorage.setItem("filtreStatut", filtreStatut.value);
     appliquerFiltres();
 });
 
 triArticles.addEventListener("change", () => {
+    localStorage.setItem("triArticles", triArticles.value);
     appliquerFiltres();
 });
 
@@ -314,6 +349,10 @@ confirmerSuppression.addEventListener("click", async () => {
         articles = articles.filter((article) => {
             return article.id !== articleASupprimer;
         });
+        favoris = favoris.filter((favoriId) => {
+            return favoriId !== articleASupprimer;
+        });
+        sauvegarderFavoris(favoris);
         confirmationSuppression.classList.add("hidden");
         articleASupprimer = null;
         succesArticles.textContent = "Article supprimé avec succès !";
@@ -328,4 +367,19 @@ confirmerSuppression.addEventListener("click", async () => {
 
 reessayerArticles.addEventListener("click", () => {
     chargerArticles();
+});
+
+devise.addEventListener("change", () => {
+    localStorage.setItem("devise", devise.value);
+});
+
+changerTheme.addEventListener("click", () => {
+    if (theme === "clair") {
+        theme = "sombre";
+    }
+    else {
+        theme = "clair";
+    }
+    localStorage.setItem("theme", theme);
+    appliquerTheme();
 });

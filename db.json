@@ -10,15 +10,15 @@
     },
     {
       "titre": "Boucles d'oreilles en Argent",
-      "prix": 600,
+      "prix": 150,
       "description": "Paire de boucles d'oreilles en argent avec un style moderne.",
-      "statut": "disponible",
+      "statut": "réservé",
       "date": "2026-11-28",
       "id": "GeCbJckdsXs"
     },
     {
       "titre": "Bracelet en Argent",
-      "prix": 800,
+      "prix": 200,
       "description": "Bracelet en Argent élégante et brillante",
       "statut": "disponible",
       "date": "2026-11-28",

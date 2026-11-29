@@ -32,6 +32,7 @@ const confirmationSuppression = document.getElementById("confirmation-suppressio
 const confirmerSuppression = document.getElementById("confirmer-suppression");
 const annulerSuppression = document.getElementById("annuler-suppression");
 let articleASupprimer = null;
+let articleEnModification = null;
 
 function ouvrirConfirmationSuppression(id) {
     articleASupprimer = id;
@@ -67,7 +68,7 @@ function appliquerFiltres() {
             return new Date(a.date) - new Date(b.date);
         });
     }
-    articlesCards(articleRechercheAndSelect, chargerArticle, ouvrirConfirmationSuppression);
+    articlesCards(articleRechercheAndSelect, chargerArticle, ouvrirConfirmationSuppression, modifierArticle, changerStatutArticle);
 }
 
 async function chargerArticles() {
@@ -96,6 +97,55 @@ async function chargerArticle(id) {
     }
     catch (error) {
         console.log(error.message);
+    }
+}
+
+async function modifierArticle(id) {
+    try {
+        const article = await request(`/articles/${id}`);
+        articleEnModification = id;
+        titreArticle.value = article.titre;
+        prixArticle.value = article.prix;
+        descriptionArticle.value = article.description;
+        erreurFormulaire.classList.add("hidden");
+        succesFormulaire.classList.add("hidden");
+        formulaireSection.classList.remove("hidden");
+    }
+    catch (error) {
+        erreurArticles.textContent = error.message;
+        erreurArticles.classList.remove("hidden");
+    }
+}
+
+async function changerStatutArticle(id) {
+    const articleActuel = articles.find((article) => {
+        return article.id === id;
+    });
+    let nouveauStatut = "";
+    if (articleActuel.statut === "disponible") {
+        nouveauStatut = "réservé";
+    }
+    else {
+        nouveauStatut = "disponible";
+    }
+    try {
+        const articleModifie = await request(`/articles/${id}`, {
+            method: "PATCH",
+            body: JSON.stringify({
+                statut: nouveauStatut
+            })
+        });
+        articles = articles.map((article) => {
+            if (article.id === id) {
+                return articleModifie;
+            }
+            return article;
+        });
+        appliquerFiltres();
+    }
+    catch (error) {
+        erreurArticles.textContent = error.message;
+        erreurArticles.classList.remove("hidden");
     }
 }
 
@@ -140,11 +190,17 @@ fermerModal.addEventListener("click", () => {
 
 boutonsOuvrirFormulaire.forEach((bouton) => {
     bouton.addEventListener("click", () => {
+        articleEnModification = null;
+        formArticle.reset();
+        erreurFormulaire.classList.add("hidden");
+        succesFormulaire.classList.add("hidden");
         formulaireSection.classList.remove("hidden");
     });
 });
 
 annulerFormulaire.addEventListener("click", () => {
+    articleEnModification = null;
+    formArticle.reset();
     formulaireSection.classList.add("hidden");
 });
 
@@ -180,15 +236,39 @@ formArticle.addEventListener("submit", async (event) => {
     try {
         enregistrerBtn.disabled = true;
         enregistrerBtn.textContent = "Enregistrement...";
+        if (articleEnModification !== null) {
+            const articleActuel = articles.find((article) => {
+                return article.id === articleEnModification;
+        });
+        const articleModifie = await request(`/articles/${articleEnModification}`, {
+            method: "PUT",
+            body: JSON.stringify({
+                ...nouvelArticle,
+                statut: articleActuel.statut,
+                date: articleActuel.date
+            })
+        });
+        articles = articles.map((article) => {
+            if (article.id === articleEnModification) {
+                return articleModifie;
+            }
+            return article;
+        });
+        succesFormulaire.textContent = "Article modifié avec succès !";
+        articleEnModification = null;
+    }
+    else {
         const articleAjoute = await request("/articles", {
             method: "POST",
             body: JSON.stringify(nouvelArticle)
         });
-        succesFormulaire.textContent = "Article ajouté avec succès !";
-        succesFormulaire.classList.remove("hidden");
         articles.unshift(articleAjoute);
-        appliquerFiltres();
-        formArticle.reset();
+        succesFormulaire.textContent = "Article ajouté avec succès !";
+    }
+    succesFormulaire.classList.remove("hidden");
+    appliquerFiltres();
+    formArticle.reset();
+    formulaireSection.classList.add("hidden");
     }
     catch (error) {
         erreurFormulaire.textContent = error.message;

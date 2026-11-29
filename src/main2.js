@@ -31,8 +31,11 @@ const succesFormulaire = document.getElementById("succes-formulaire");
 const confirmationSuppression = document.getElementById("confirmation-suppression");
 const confirmerSuppression = document.getElementById("confirmer-suppression");
 const annulerSuppression = document.getElementById("annuler-suppression");
+const succesArticles = document.getElementById("succes-articles");
 let articleASupprimer = null;
 let articleEnModification = null;
+const chargementArticles = document.getElementById("chargement-articles");
+const reessayerArticles = document.getElementById("reessayer-articles");
 
 function ouvrirConfirmationSuppression(id) {
     articleASupprimer = id;
@@ -72,15 +75,29 @@ function appliquerFiltres() {
 }
 
 async function chargerArticles() {
+    chargementArticles.classList.remove("hidden");
+    erreurArticles.classList.add("hidden");
+    reessayerArticles.classList.add("hidden");
+    messageVide.classList.add("hidden");
     try {
         articles = await request("/articles");
         appliquerFiltres();
-        erreurArticles.classList.add("hidden");
     }
     catch (error) {
+    if (error.status === 404) {
+        erreurArticles.textContent = "Ressource introuvable.";
+    }
+    else if (error.status === 500) {
+        erreurArticles.textContent = "Erreur serveur, veuillez réessayer.";
+    }
+    else {
         erreurArticles.textContent = error.message;
-        erreurArticles.classList.remove("hidden");
-        messageVide.classList.add("hidden");
+    }
+    erreurArticles.classList.remove("hidden");
+    reessayerArticles.classList.remove("hidden");
+    }
+    finally {
+        chargementArticles.classList.add("hidden");
     }
 }
 chargerArticles();
@@ -254,7 +271,8 @@ formArticle.addEventListener("submit", async (event) => {
             }
             return article;
         });
-        succesFormulaire.textContent = "Article modifié avec succès !";
+        succesArticles.textContent = "Article modifié avec succès !";
+        succesArticles.classList.remove("hidden");
         articleEnModification = null;
     }
     else {
@@ -262,10 +280,10 @@ formArticle.addEventListener("submit", async (event) => {
             method: "POST",
             body: JSON.stringify(nouvelArticle)
         });
-        articles.unshift(articleAjoute);
-        succesFormulaire.textContent = "Article ajouté avec succès !";
+        articles.push(articleAjoute);
+        succesArticles.textContent = "Article ajouté avec succès !";
+        succesArticles.classList.remove("hidden");
     }
-    succesFormulaire.classList.remove("hidden");
     appliquerFiltres();
     formArticle.reset();
     formulaireSection.classList.add("hidden");
@@ -298,10 +316,16 @@ confirmerSuppression.addEventListener("click", async () => {
         });
         confirmationSuppression.classList.add("hidden");
         articleASupprimer = null;
+        succesArticles.textContent = "Article supprimé avec succès !";
+        succesArticles.classList.remove("hidden");
         appliquerFiltres();
     }
     catch (error) {
         erreurArticles.textContent = error.message;
         erreurArticles.classList.remove("hidden");
     }
+});
+
+reessayerArticles.addEventListener("click", () => {
+    chargerArticles();
 });

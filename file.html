@@ -102,18 +102,18 @@
                         <p id="erreur-formulaire" class="text-red-700 hidden"></p>
                         <p id="succes-formulaire" class="text-green-700 hidden"></p> 
                         <div class="flex gap-3">
-                            <button id="enregistrer-article" type="submit" class="bg-[#D99A16] px-4 py-2 rounded-lg">Enregistrer</button>
-                            <button type="button" id="annuler-formulaire" class="bg-gray-200 px-4 py-2 rounded-lg">Annuler</button>
+                            <button id="enregistrer-article" type="submit" class="bg-[#D99A16] px-4 py-2 rounded-lg hover:bg-amber-400">Enregistrer</button>
+                            <button type="button" id="annuler-formulaire" class="bg-gray-200 px-4 py-2 rounded-lg border hover:bg-gray-400 dark:text-black">Annuler</button>
                         </div>
                     </form>
                 </div>
             </div>
             <div id="confirmation-suppression" class="hidden fixed inset-0 bg-black/50 z-50 p-4">
-                <div class="bg-white rounded-2xl p-6 w-full max-w-md mx-auto mt-[20vh] shadow-xl">
+                <div class="bg-white rounded-2xl p-6 w-full max-w-md mx-auto mt-[20vh] shadow-xl dark:bg-gray-800">
                     <h2 class="text-xl font-bold dark:text-white mb-3">Confirmer la suppression</h2>
                     <p class="mb-4 dark:text-gray-300">Voulez-vous vraiment supprimer cet article ?</p>
-                    <button type="button" id="confirmer-suppression" class="bg-red-700 text-white px-4 py-2 rounded-lg">Supprimer</button>
-                    <button type="button" id="annuler-suppression" class="bg-gray-200 px-4 py-2 rounded-lg">Annuler</button>
+                    <button type="button" id="confirmer-suppression" class="bg-red-700 text-white px-4 py-2 rounded-lg border hover:bg-red-800 dark:text-black">Supprimer</button>
+                    <button type="button" id="annuler-suppression" class="bg-gray-200 px-4 py-2 rounded-lg border hover:bg-gray-400 dark:text-black">Annuler</button>
                 </div>
             </div>
         </main>
@@ -125,7 +125,7 @@
             <p id="modal-statut"></p>
             <p id="modal-date"></p>
             <p id="modal-description"></p>
-            <button id="fermer-modal" class="mt-5 bg-[#172A46] text-white px-5 py-2 rounded-lg">Fermer</button>
+            <button id="fermer-modal" class="mt-5 bg-[#172A46] text-white px-5 py-2 rounded-lg border hover:bg-blue-900 dark:text-gray-100">Fermer</button>
         </div>
     </div>
     <script type="module" src="src/main2.js"></script>

@@ -308,6 +308,9 @@ formArticle.addEventListener("submit", async (event) => {
         });
         succesArticles.textContent = "Article modifié avec succès !";
         succesArticles.classList.remove("hidden");
+        setTimeout(() => {
+            succesArticles.classList.add("hidden");
+        }, 2000);
         articleEnModification = null;
     }
     else {
@@ -318,6 +321,9 @@ formArticle.addEventListener("submit", async (event) => {
         articles.push(articleAjoute);
         succesArticles.textContent = "Article ajouté avec succès !";
         succesArticles.classList.remove("hidden");
+        setTimeout(() => {
+            succesArticles.classList.add("hidden");
+        }, 2000);
     }
     appliquerFiltres();
     formArticle.reset();
@@ -357,6 +363,9 @@ confirmerSuppression.addEventListener("click", async () => {
         articleASupprimer = null;
         succesArticles.textContent = "Article supprimé avec succès !";
         succesArticles.classList.remove("hidden");
+        setTimeout(() => {
+            succesArticles.classList.add("hidden");
+        }, 2000);
         appliquerFiltres();
     }
     catch (error) {
